@@ -17,6 +17,18 @@ A Spring Boot service that tracks workflow events and acknowledgements from down
 
 **Design focus:** State transitions, concurrent updates, and recovery from partial failures. Delivery is at least once, so consumers must handle duplicate events.
 
+### [PayFlow](https://github.com/bhushanchinmay/payflow)
+
+A payments backend that moves money between accounts and records every step in a ledger.
+
+- Reserves funds first, then handles slow, missing, or repeated results from the payment network.
+- Keeps balanced ledger entries that never change. A reversal adds new entries.
+- Writes the payment and its outgoing event in one PostgreSQL transaction, then publishes to Kafka.
+- Lets several publishers run at once without sending the same event twice in normal operation, using `SKIP LOCKED`.
+- Includes settlement, reconciliation, Testcontainers integration tests, and load test results.
+
+**Design focus:** Money correctness, idempotency, and recovery when a result is uncertain.
+
 ### [botdesk](https://github.com/bhushanchinmay/botdesk)
 
 An AI software team that works on any attached git repository, with a human approving each step.
@@ -25,7 +37,7 @@ An AI software team that works on any attached git repository, with a human appr
 - An engineer agent changes code only in its own git worktree, through sandboxed, path-checked tools.
 - Quality gates in plain Java re-run the build and tests before any model reviews the change.
 - Binds approval to a commit SHA, so any later change needs approval again; releases open draft pull requests.
-- Works with any OpenAI-compatible model provider. Plain Java 21, no external libraries, 48 tests on real git repos.
+- Works with any OpenAI-compatible model provider. Plain Java 21, no external libraries, 73 tests on real git repos.
 
 **Design focus:** Rules enforced in code rather than prompts, a single-threaded orchestrator, and keeping model calls and cost low.
 
