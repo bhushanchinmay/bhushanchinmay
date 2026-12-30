@@ -37,7 +37,7 @@ An AI software team that works on any attached git repository, with a human appr
 - An engineer agent changes code only in its own git worktree, through sandboxed, path-checked tools.
 - Quality gates in plain Java re-run the build and tests before any model reviews the change.
 - Binds approval to a commit SHA, so any later change needs approval again; releases open draft pull requests.
-- Works with any OpenAI-compatible model provider. Plain Java 21, no external libraries, 73 tests on real git repos.
+- Works with any OpenAI-compatible model provider. Plain Java 21, no external libraries, 74 tests on real git repos.
 
 **Design focus:** Rules enforced in code rather than prompts, a single-threaded orchestrator, and keeping model calls and cost low.
 
